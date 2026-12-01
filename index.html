@@ -1425,6 +1425,99 @@ for(const id of ["hrk","sos","bil"]){W[id].forEach((ep,w)=>{
   ep[1]=out.join("\n");
 })}
 }
+// HAREKET EĞİTİMİ — 7. hafta: Dengelenme hareketleri (01.12.2026 sunumu)
+(function(){
+const w6=W.hrk[5],L=w6[1].split("\n");
+while(L.length&&!L[L.length-1].startsWith("E:"))L.pop();
+L.pop();
+L.push("E: Gelecek hafta neyi konuşacağız hocam?","K: Gelecek hafta dengelenme hareketlerini, yani dengeyi ve denge gerektiren hareket gruplarını konuşacağız. Görüşmek üzere!");
+w6[1]=L.join("\n");
+W.hrk[0][1]=W.hrk[0][1].replace("altı hafta boyunca","yedi hafta boyunca");
+W.hrk.push(["Dengelenme hareketleri: denge, hareket grupları ve değerlendirme",`E: Merhaba, MARUNOTE Podcast'te Hareket Eğitimi'nin yedinci haftasındayız. Hocam, bu hafta dengelenme hareketlerini konuşacağız. Dengelenme hareketi tam olarak nedir?
+K: Vücudun durağan ya da hareketli bir durumdayken dengesini kaybetmeden konumunu koruduğu ya da değiştirdiği hareketlerdir. Yani ister yerinde dur, ister hareket et, amaç dengede kalmaktır.
+E: Peki denge dediğimiz şeyi nasıl tanımlıyoruz?
+K: Denge, bulunduğun yerde o anki durumu sürdürebilme yeteneğidir. Bunun için ağırlık merkezinin destek alanı içinde kontrol edilmesi gerekir. Denge statik ve dinamik olarak ikiye ayrılır ve bütün hareketlerin temelidir.
+E: Dengelenme hareketleri hangi gruplara ayrılıyor hocam?
+K: Dokuz grup var: eğilme, esnetme, dönme ve salınım, ağırlık aktarımı, atlama-konma, başlama-durma, statik-dinamik denge, duruş-oturuş ve itme-çekme hareketleri.
+E: İlkinden başlayalım. Eğilme hareketi nedir?
+K: Vücut parçalarının bükülmesidir. Vücut kısımlarının birbirine yaklaşmasına fleksiyon denir; eğilme eklemler çevresinde gerçekleşir ve kalçayla yapılan bir hareket modelidir.
+E: Eğilmeyi öğretirken nelere dikkat etmeliyiz?
+K: Eğilme çoğu zaman çömelme ile karıştırılır, bunu ayırt ettirmek gerekir. Ayrıca çocuklara eğilirken vücudun hangi pozisyonda tutulacağı ve nasıl korunacağı öğretilmelidir.
+E: Eğilmeyi değerlendirirken neye bakıyoruz?
+K: Vücudun yapacağı hareket için uygun konumu alıp almadığına, eğilirken ani hareketlerden kaçınıp kaçınmadığına ve eklemlere aşırı yük bindirilmediğine bakarız.
+E: Esnetme hareketleri ne işe yarıyor hocam?
+K: Esnetme; kasları, tendonları ve bağ dokular gibi yumuşak dokuları geren ve uzatan egzersizlerin bütünüdür. Amacı kasların esnekliğini artırmaktır. Ders başında ısınmayı sağlar ve etkinlikler sırasında kas yaralanmalarını önler.
+E: Bir esnetmede pozisyonda ne kadar kalmalıyız?
+K: Eklem gergin şekilde açılır ve altı ile otuz saniye arasında tutulur. Düzenli esnetme kas kontrolünü, esnekliği ve hareket açıklığını artırır. Çocuklara da canları acıdığında durmaları gerektiği mutlaka anlatılmalıdır.
+E: Esnetmeyi değerlendirirken hangi kriterler var?
+K: Boyun, bel ve diz eklemlerinde dairesel hareket yapılmamalıdır. Bir de sıra önemlidir: esnetme büyük kas gruplarından, örneğin omuz ve kalçadan, küçük kas gruplarına, örneğin ön kol ve ayak bileğine doğru ilerler.
+E: Dönme ile salınım arasındaki fark nedir?
+K: Dönme, bedenin kendi ekseni etrafındaki hareketidir. Salınımda ise bir vücut parçası bir noktaya sabitlenir ve hareket ettirilir; bu hareket tekrarlanır. İkisinde de çocuklara ani hareketlerden kaçınmaları söylenmelidir.
+E: Bunları değerlendirirken neye dikkat ediyoruz?
+K: El ile vücut arasındaki koordinasyona ve dönme sırasında dengenin korunup korunmadığına bakarız.
+E: Ağırlık aktarımı ne demek hocam?
+K: Ayaklar arası açıklık farklı uzaklıklarda ve sabitken vücut ağırlığının yanlara, öne ya da geriye taşınmasıdır. Bu hareketler belli ağırlıktaki nesnelerle de yapılabilir.
+E: Bunu çocuklara nasıl öğretiyoruz?
+K: Ağırlık merkezinin farklı duruş ve etkinliklerde nerede olduğunu ve nasıl değiştiğini öğretiriz; ağırlık aktarımının dengeyi kurmadaki önemini açıklarız. Farklı cisimlerin ağırlık merkezinden örnekler vermek de işe yarar. Değerlendirmede çocuğun ağırlık merkezini hissedip hissedemediğine, nasıl değiştiğini bilip bilmediğine ve ağırlık merkezi ile denge arasında ilişki kurup kuramadığına bakarız.
+E: Atlama-konma hareketi nedir ve hangi yaşlarda gelişir?
+K: Bir ya da iki bacağın kuvvetiyle bedenin havaya itilip bir ya da iki ayak üzerine yere inilmesidir; birçok motor becerinin temelidir. On sekiz ayda yüksek bir yerden aşağı sıçrama görülür. Yaklaşık iki yaşında çocuk bir ayakla sıçrayıp diğer ayağa inebilir. Dört yaşa kadar aşağıdan yukarı, yukarıdan aşağı ya da karşıya atlama yapılamaz; dört-beş yaşta uçuş mesafesi ve yüksekliği artar.
+E: Atlayabilmek için çocukta ne olması gerekiyor?
+K: Yeri itebilecek yeterli bacak kuvveti ve yere inene kadar beden pozisyonunu koruyabilme yeteneği.
+E: Atlama-konmayı nasıl değerlendiriyoruz?
+K: Atlarken dizlerini büküp kollarını gergin şekilde öne savurarak güç alıyor mu, konarken önce ayak pençesine iniyor mu ve dizlerini bükerek ağırlık merkezini yere yaklaştırıyor mu, bunlara bakarız.
+E: Başlama-durma hareketleri nedir hocam?
+K: Değişik hızlarda hareket ederken kendiliğinden ya da bir uyaranla kıpırdamadan durma etkinlikleridir. Öğretirken başlama ile durma arasındaki mesafe uzun tutulmalı ve çocuklara komutlara en kısa sürede nasıl uyacakları öğretilmelidir.
+E: Değerlendirmede neye bakıyoruz?
+K: Komutlara anında uyup uymadığına, başlama ve durma mesafesini istenen şekilde ayarlayıp ayarlayamadığına ve harekete diz çekerek, mekik çekerek ya da cephe duruşundan başlamak gibi farklı formlarla başlayıp başlayamadığına.
+E: Statik ve dinamik denge arasındaki fark nedir?
+K: Statik denge, vücudun ağırlık merkezini kendi destek tabanı üzerinde tutabilmesidir; oturma ve ayakta durma ilk önemli denge şekilleridir, tek ayak üzerinde durmak da bir örnektir. Dinamik denge ise dengede yürürken ya da bir araçla hareket ederken dengeyi sağlayabilmektir; ip veya topla denge çalışmaları buna örnektir.
+E: Dengeyi değerlendirirken hangi kriterler kullanılıyor?
+K: Vücut ağırlığının destek noktalarına eşit dağıtılması, statik duruşta belirlenen süre kadar beklenmesi ve dinamik çalışmalarda denge kaybı olmadan yer değiştirilmesi.
+E: Duruş-oturuş hareketleri neleri kapsıyor?
+K: Farklı biçimlerde sabit durarak ve oturarak pozisyonu korumayı kapsar; temel duruşların hepsi buna örnektir. Temel duruşlar çocukların başarabildiği ölçüde basitten zora, doğru ve güvenli biçimde öğretilmelidir. Çocuklar dengeyi korumak için ne yapacaklarını öğrenmeli, yeni duruşlar üretmeli ve temel duruşları bağlayarak küçük bir kompozisyon oluşturmalıdır.
+E: Duruşları değerlendirirken neye bakıyoruz?
+K: Bakışların karşıya yönelmesine, duruşta denge kaybı olmamasına ve pozisyonda belirli bir süre dengeyi kaybetmeden beklenebilmesine.
+E: Son grup itme ve çekme. Bunlar nasıl tanımlanıyor hocam?
+K: İtme, bir nesneyi vücuttan uzaklaştırmak ya da belirli bir yöne itmektir; çekme ise bir nesneyi kendine doğru çekmek ya da vücudu bir yöne çekmektir. İtme üst vücut kaslarıyla yapılır; kas kuvveti, denge, koordinasyon ve doğru teknik temel bileşenleridir. Çekme de genellikle üst vücut ve kol kuvveti ister. Her çocuk bu beceriyi kendi hızında geliştirir, bu yüzden bireysel farklılıklar desteklenmelidir.
+E: İtme ve çekmeyi nasıl değerlendiriyoruz?
+K: Destek alanının geniş tutulmasına, denge kaybı yaşanmamasına ve nesneye ya da kişiye doğru yerden temas edilmesine bakarız.
+E: Hocam, son olarak sınava hazırlanan arkadaşlarımıza ne önerirsiniz?
+K: Konuları düzenli tekrar edin, haftanın sorularını çözün ve asıl kaynağınız olan ders notlarına mutlaka dönün. Sınavlarda başarılar!`,[
+["Dengelenme hareketleri en doğru nasıl tanımlanır?",["Vücudun statik ya da dinamik durumda dengesini kaybetmeden konumunu koruyarak ya da değiştirerek yaptığı hareketler","Yalnızca bir yerden başka bir yere yer değiştirilen hareketler","Bir nesneyi fırlatma, yakalama ve vurma hareketleri","Yalnızca müzik eşliğinde yapılan ritmik hareketler"],0,"Dengelenme hareketlerinde vücut, durağan ya da hareketli durumda dengesini kaybetmeden konumunu korur veya değiştirir."],
+["Denge, bulunulan yerde neyi sürdürme yeteneğidir?",["Koşu hızını","O anki durumu","Kalp atım hızını","Kas kuvvetini"],1,"Denge, bulunulan yerde o anki durumu sürdürebilme yeteneğidir."],
+["Dengenin sağlanması için ağırlık merkezinin nerede kontrol edilmesi gerekir?",["Destek alanının dışında","Baş hizasında","Destek alanı içinde","Ayak bileklerinin arkasında"],2,"Denge, ağırlık merkezinin destek alanı içinde kontrol edilmesini gerektirir."],
+["Aşağıdakilerden hangisi dengelenme hareket gruplarından biri değildir?",["Eğilme","Ağırlık aktarımı","Atlama-konma","Topa ayakla vurma"],3,"Topa vurma bir nesne kontrolü becerisidir; dengelenme grupları eğilme, esnetme, dönme-salınım, ağırlık aktarımı, atlama-konma, başlama-durma, statik-dinamik denge, duruş-oturuş ve itme-çekmedir."],
+["Eğilme hareketi öğretilirken en sık hangi modelle karıştırılır?",["Çömelme","Sıçrama","Kayma","Yuvarlanma"],0,"Eğilme çoğu zaman çömelme modeli ile karıştırılır."],
+["Vücut kısımlarının birbirine yaklaşması hareketine ne ad verilir?",["Ekstansiyon","Fleksiyon","Rotasyon","Abdüksiyon"],1,"Eğilme, vücut kısımlarının birbirine yaklaşması yani fleksiyon hareketidir."],
+["Eğilme hareketinin değerlendirme kriterlerinden biri hangisidir?",["Eğilirken hızlı ve ani hareket eder","Eğilme sırasında eklemlere aşırı yük bindirilmez","Eğilmeyi tek ayak üzerinde yapar","Eğilirken gözlerini kapatır"],1,"Eğilmede uygun konum alınır, ani hareketlerden kaçınılır ve eklemlere aşırı yük bindirilmez."],
+["Esnetme hareketlerinde eklem gergin şekilde açıldıktan sonra ne kadar süre tutulur?",["1-3 saniye","6-30 saniye","1-2 dakika","5 dakika"],1,"Esnetmede eklemler gergin şekilde açılıp 6-30 saniye arasında tutulur."],
+["Esnetme hareketlerinin ders başındaki temel işlevi hangisidir?",["Isınmayı sağlamak ve kas yaralanmalarını önlemek","Kas kütlesini hızla artırmak","Dayanıklılığı ölçmek","Yorgunluk oluşturmak"],0,"Esnetme ders başında ısınmayı sağlar ve fiziksel etkinlikler sırasında kas yaralanmalarını önler."],
+["Esnetmede hangi sıra izlenmelidir?",["Küçük kas gruplarından büyük kas gruplarına","Büyük kas gruplarından küçük kas gruplarına","Yalnızca bacaklardan başlayıp bacaklarda bitirerek","Rastgele bir sırayla"],1,"Esnetme büyük kas gruplarından (omuz, kalça) küçük kas gruplarına (ön kol, ayak bileği) doğru yapılır."],
+["Esnetmede hangi eklemlerde dairesel hareket yapılmaz?",["Parmak, el bileği ve dirsek","Boyun, bel ve diz","Omuz, kalça ve ayak bileği","Hiçbir eklemde kısıtlama yoktur"],1,"Değerlendirme kriterine göre boyun, bel ve diz eklemlerinde dairesel hareket yapılmaz."],
+["Esnetme sırasında çocuklara mutlaka ne anlatılmalıdır?",["Canları acıdığında durmaları gerektiği","Acıya rağmen devam etmeleri gerektiği","Esnetmenin gereksiz olduğu","Nefeslerini tutmaları gerektiği"],0,"Çocuklara canları acıdığında durmaları gerektiği anlatılmalıdır."],
+["Bedenin kendi ekseni etrafındaki hareketi hangisidir?",["Salınım","Dönme","Ağırlık aktarımı","İtme"],1,"Dönme, bedenin kendi ekseni etrafındaki hareketidir."],
+["Bir vücut parçasının bir noktaya sabitlenip hareket ettirilmesi ve bunun tekrarlanması hangi harekettir?",["Salınım","Dönme","Esnetme","Durma"],0,"Salınım; bir vücut parçasının bir noktaya sabitlenip hareket ettirilmesi ve bunun tekrar edilmesidir."],
+["Dönme ve salınım hareketlerinin değerlendirme kriterlerinden biri hangisidir?",["El-vücut koordinasyonuna dikkat eder","Hareketi gözü kapalı yapar","Hareketi en yüksek hızda yapar","Hareketi yalnızca sağ tarafla yapar"],0,"Dönme ve salınımda el-vücut koordinasyonuna dikkat edilir ve dönerken denge sağlanır."],
+["Ağırlık aktarımı nasıl tanımlanır?",["Vücut ağırlığının yanlara, öne ve geriye taşınması","Bir topu en uzağa atmak","Yerinde sabit kalıp kıpırdamamak","Kasları uzatıp germek"],0,"Ağırlık aktarımı, ayaklar arası açıklık farklı ve sabitken vücut ağırlığının yanlara, öne ve geriye taşınmasıdır."],
+["Ağırlık aktarımı öğretilirken hangisi öğretilmelidir?",["Ağırlık merkezinin farklı etkinlik ve duruşlarda nerede olduğu ve nasıl değiştiği","Topun hangi açıyla atılacağı","Koşu sırasında kolların nasıl sallanacağı","Takım oyunlarının kuralları"],0,"Ağırlık merkezinin farklı etkinlik ve duruşlarda nerede olduğu ve nasıl değiştiği öğretilmelidir."],
+["Yüksek bir yerden aşağı sıçrama ilk olarak yaklaşık hangi yaşta gözlenir?",["6 ay","18 ay","3 yaş","5 yaş"],1,"18 ayda yüksek bir yerden aşağı sıçrama gözlenir."],
+["Bir ayakla sıçrayıp diğer ayağa inme yaklaşık hangi yaşta görülür?",["1 yaş","2 yaş","4 yaş","6 yaş"],1,"Yaklaşık 2 yaşında bir ayakla sıçrayıp diğer ayağa inme görülür."],
+["Hangi yaşa kadar aşağıdan yukarı, yukarıdan aşağı ya da karşıya atlama yapılamaz?",["2 yaş","3 yaş","4 yaş","7 yaş"],2,"4 yaşa kadar aşağıdan yukarı, yukarıdan aşağı ya da karşıya atlama yapılamaz; 4-5 yaşta uçuş mesafesi ve yüksekliği artar."],
+["Atlama-konmada konarken ilk olarak ayağın hangi bölümüne inilir?",["Topuğa","Ayak pençesine","Ayağın dış kenarına","Ayak bileğine"],1,"Değerlendirme kriterine göre konmada önce ayak pençesine inilir ve dizler bükülür."],
+["Atlama-konma için gereken iki temel yeterlik hangisidir?",["Yeterli bacak kuvveti ve yere inene kadar beden pozisyonunu koruma","Uzun boy ve hızlı koşu","Güçlü kavrama ve el-göz koordinasyonu","Esneklik ve ritim duygusu"],0,"Yere itebilecek bacak kuvveti ve yere inene kadar beden pozisyonunu koruma yeteneği gerekir."],
+["Başlama-durma hareketleri öğretilirken başlama ile durma mesafesi nasıl olmalıdır?",["Çok kısa","Uzun","Sıfır","Her seferinde rastgele"],1,"Başlama ile durma mesafesi uzun olmalıdır."],
+["Başlama-durma hareketlerinin değerlendirme kriterlerinden biri hangisidir?",["Komutlara en kısa sürede uyar","Komutu duyduktan sonra bir süre bekler","Yalnızca yürürken durabilir","Durmak için duvara yaslanır"],0,"Çocuk komutlara anında uyar, mesafeyi ayarlar ve farklı başlama formları yapabilir."],
+["Vücudun ağırlık merkezini kendi destek tabanı üzerinde tutabilme yeteneği hangisidir?",["Dinamik denge","Statik denge","Çeviklik","Reaksiyon zamanı"],1,"Statik denge, ağırlık merkezini kendi destek tabanı üzerinde tutabilme yeteneğidir."],
+["Aşağıdakilerden hangisi dinamik dengeye örnektir?",["Tek ayak üzerinde durma","Sandalyede oturma","Denge tahtası üzerinde yürüme","Ayakta hareketsiz bekleme"],2,"Dinamik denge, dengede yürüme ya da bir araçla hareket ederken dengeyi sağlamadır."],
+["Statik-dinamik denge değerlendirmesinde vücut ağırlığı destek noktalarına nasıl dağıtılmalıdır?",["Tek noktada toplanmalı","Eşit olarak","Öne doğru yoğunlaşarak","Rastgele"],1,"Vücut ağırlığı destek noktalarına eşit olarak dağıtılır."],
+["Temel duruşlar çocuklara nasıl öğretilmelidir?",["Zordan kolaya","Basitten zora","Yalnızca en zor duruşla","Hiç öğretilmeden serbest bırakılarak"],1,"Temel duruşlar çocukların başarabildiği ölçüde basitten zora doğru öğretilmelidir."],
+["Duruş-oturuş hareketlerinin değerlendirme kriterlerinden biri hangisidir?",["Bakışlar yere yöneliktir","Bakışlar karşıyı gösterir","Gözler kapalıdır","Baş sürekli hareket eder"],1,"Duruşlarda bakışlar karşıyı gösterir, denge kaybı olmaz ve pozisyonda belirli süre beklenir."],
+["Duruş-oturuş öğretiminde çocuklardan temel duruşlarla ne oluşturmaları beklenir?",["Küçük bir kompozisyon","Bir yarışma tablosu","Bir kuvvet testi","Bir koşu parkuru"],0,"Çocukların farklı duruşlar üretip temel duruşları bağlayarak küçük bir kompozisyon oluşturmaları sağlanmalıdır."],
+["İtme hareketinin temel bileşenleri hangileridir?",["Kas kuvveti, denge, koordinasyon ve doğru teknik","Yalnızca hız","Yalnızca esneklik","Ritim ve müzik"],0,"İtme üst vücut kaslarıyla yapılır; kas kuvveti, denge, koordinasyon ve doğru teknik temel bileşenlerdir."],
+["İtme ve çekmede destek alanı nasıl tutulmalıdır?",["Dar","Geniş","Tek ayak üzerinde","Sürekli değişken"],1,"İtme ve çekmede destek alanı geniş tutulur ve denge kaybı yaşanmaz."],
+["İtme-çekme becerisinin gelişiminde bireysel farklılıklar için hangisi doğrudur?",["Her çocuk aynı hızda gelişir","Her çocuk kendi hızında gelişir; farklılıklar desteklenmelidir","Yavaş gelişen çocuklar etkinlikten çıkarılmalıdır","Bireysel farklılıklar göz ardı edilmelidir"],1,"Her çocuk bu beceriyi kendi hızında geliştirir; bireysel farklılıklar desteklenmeli, uygun fırsatlar sağlanmalıdır."]
+]]);
+})();
 
 // ===== İçeriği hazırla =====
 const ORDER=["hrk","sos","bil"];
@@ -1454,7 +1547,7 @@ function dailyQuestions(date){
 }
 function practiceQuestions(){const pool=[];ORDER.forEach(id=>COURSES[id].pool.forEach(q=>pool.push([q,COURSES[id].n])));GENERAL.forEach(q=>pool.push([q,"Genel Kültür"]));return shuffle(pool).slice(0,Q_COUNT).map(([q,t])=>prepQ(q,t))}
 
-const AUD={"hrk-1.mp3": [265, 1.0], "hrk-2.mp3": [271, 1.0], "hrk-3.mp3": [241, 0.9], "hrk-4.mp3": [226, 0.9], "hrk-5.mp3": [245, 0.9], "hrk-6.mp3": [256, 1.0], "hrk-tum-podcast.mp3": [1545, 5.9], "hrk-tum-sorular.mp3": [1594, 6.1], "sos-1.mp3": [193, 0.7], "sos-2.mp3": [202, 0.8], "sos-3.mp3": [91, 0.3], "sos-4.mp3": [103, 0.4], "sos-5.mp3": [108, 0.4], "sos-6.mp3": [105, 0.4], "sos-tum-podcast.mp3": [841, 3.2], "sos-tum-sorular.mp3": [559, 2.1], "bil-1.mp3": [310, 1.2], "bil-2.mp3": [273, 1.0], "bil-3.mp3": [307, 1.2], "bil-4.mp3": [370, 1.4], "bil-5.mp3": [386, 1.5], "bil-6.mp3": [338, 1.3], "bil-tum-podcast.mp3": [2027, 7.7], "bil-tum-sorular.mp3": [1179, 4.5], "hepsi-tum-podcast.mp3": [4412, 12.6], "hepsi-tum-sorular.mp3": [3332, 9.5]};
+const AUD={"hrk-1.mp3": [265, 1.0], "hrk-2.mp3": [271, 1.0], "hrk-3.mp3": [241, 0.9], "hrk-4.mp3": [226, 0.9], "hrk-5.mp3": [245, 0.9], "hrk-6.mp3": [254, 1.0], "hrk-7.mp3": [394, 1.5], "hrk-tum-podcast.mp3": [1944, 7.4], "hrk-tum-sorular.mp3": [1892, 7.2], "sos-1.mp3": [193, 0.7], "sos-2.mp3": [202, 0.8], "sos-3.mp3": [91, 0.3], "sos-4.mp3": [103, 0.4], "sos-5.mp3": [108, 0.4], "sos-6.mp3": [105, 0.4], "sos-tum-podcast.mp3": [841, 3.2], "sos-tum-sorular.mp3": [559, 2.1], "bil-1.mp3": [310, 1.2], "bil-2.mp3": [273, 1.0], "bil-3.mp3": [307, 1.2], "bil-4.mp3": [370, 1.4], "bil-5.mp3": [386, 1.5], "bil-6.mp3": [338, 1.3], "bil-tum-podcast.mp3": [2027, 7.7], "bil-tum-sorular.mp3": [1179, 4.5], "hepsi-tum-podcast.mp3": [4812, 13.8], "hepsi-tum-sorular.mp3": [3631, 10.4]};
 // ===== Durum =====
 let prof=LS.get("prof",null);
 let prog=LS.get("prog",{ep:{},best:{}});
@@ -1594,7 +1687,7 @@ async function dlAudio(k,btn){
   const old=btn.textContent;btn.disabled=true;btn.textContent="Hazırlanıyor…";
   try{
     if(DL){const r=await fetch("files/audio/"+k);if(!r.ok)throw new Error("dosya");const blob=await r.blob();await DL.save({filename:name,data:new Blob([blob],{type:"audio/mpeg"})});prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("İndirildi: telefonunun Dosyalar / İndirilenler klasöründe");render()}
-    else if(window.caches){const c=await caches.open("marunote-audio");await c.add("files/audio/"+k);prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("Kaydedildi: artık internetsiz de çalar");render()}
+    else if(window.caches){const c=await caches.open("marunote-audio-2");await c.add("files/audio/"+k);prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("Kaydedildi: artık internetsiz de çalar");render()}
     else toast("Bu görünümde indirme yok.")}
   catch(e){if(!(e&&e.code==="declined"))toast(e&&e.code==="rate_limited"?"Biraz bekleyip tekrar dene.":"Dosya şu anda indirilemedi.")}
   finally{btn.disabled=false;btn.textContent=old}
@@ -1657,7 +1750,7 @@ function viewListen(){
 }
 function viewAbout(){
   const S=[
-   ["🤸 Hareket Eğitimi",["Erkut, A. O. (2024). <i>Hareket eğitimi</i> (S. Mengütay, Ed.). Duvar Yayınları.","Prof. Dr. A. Oya Erkut, Hareket Eğitimi ders notları: Hafta 1; Hareketin çocukluk dönemindeki önemi ve fiziksel okuryazarlık; Yer değiştirme hareketlerinin gelişimsel aşamaları I–II; Vücut aktiviteleri; Alan farkındalığı; Efor farkındalığı; Hareket ilişkileri.","Hareket Eğitimi Kavramları Sözlüğü (MEB, 2013, Oyun ve Fiziki Etkinlikler Dersi Öğretim Programı; Mirzeoğlu, Ed., 2020, Sporda Öğrenme ve Öğretme I).","Temel Hareket Kavramları – Hareket Analiz Diyagramı (Graham, Holt/Hale ve Parker, 2010’a dayanan ders görseli).","Ders notlarında atıf yapılan kaynaklar: Abels ve Bridges (2010); Altay ve Hazar (2020); Özbar ve Köksalan (2026); Gallahue ve Ozmun; Whitehead; IPLA (2017)."]],
+   ["🤸 Hareket Eğitimi",["Erkut, A. O. (2024). <i>Hareket eğitimi</i> (S. Mengütay, Ed.). Duvar Yayınları.","Prof. Dr. A. Oya Erkut, Hareket Eğitimi ders notları: Hafta 1; Hareketin çocukluk dönemindeki önemi ve fiziksel okuryazarlık; Yer değiştirme hareketlerinin gelişimsel aşamaları I–II; Vücut aktiviteleri; Alan farkındalığı; Efor farkındalığı; Hareket ilişkileri.","Dengelenme Hareketleri: tanımlar, hareket grupları, öğretimde dikkat edilecekler ve değerlendirme kriterleri (ders sunumu, 01.12.2026).","Hareket Eğitimi Kavramları Sözlüğü (MEB, 2013, Oyun ve Fiziki Etkinlikler Dersi Öğretim Programı; Mirzeoğlu, Ed., 2020, Sporda Öğrenme ve Öğretme I).","Temel Hareket Kavramları – Hareket Analiz Diyagramı (Graham, Holt/Hale ve Parker, 2010’a dayanan ders görseli).","Ders notlarında atıf yapılan kaynaklar: Abels ve Bridges (2010); Altay ve Hazar (2020); Özbar ve Köksalan (2026); Gallahue ve Ozmun; Whitehead; IPLA (2017)."]],
    ["👥 Eğitim Sosyolojisi",["Dr. Öğr. Üyesi Safter Elmas, Eğitim Sosyolojisi ders sunumları, 1., 2. ve 4. hafta (2026–2027 Güz).","“Eğitimin Toplumsal Temelleri” bölümü, <i>Eğitim Bilimine Giriş</i> (2018). Hiperlink, Konya."]],
    ["🧠 Eğitime Giriş",["Prof. Dr. Sinan Bozkurt, Eğitime Giriş ders sunumları: Eğitimle ilgili temel kavramlar; Eğitimin toplumsal temelleri; Eğitimin psikolojik temelleri – gelişim; Bilişsel gelişim I–II.","1739 sayılı Millî Eğitim Temel Kanunu (Resmî Gazete, 24.06.1973, sayı 14574).","7528 sayılı Öğretmenlik Mesleği Kanunu (Resmî Gazete, 18.10.2024, sayı 32696).","MEB Öğretmen Yetiştirme ve Geliştirme Genel Müdürlüğü (2017). <i>Öğretmenlik Mesleği Genel Yeterlikleri</i>."]]
   ];
@@ -1882,7 +1975,7 @@ function viewHelp(){return`${header()}<h2 style="font-size:30px">Telefona uygula
   <p class="muted" style="margin:6px 0 14px">MARUNOTE hem iPhone'da hem Android'de çalışır. Bağlantıyı tarayıcıda açıp ana ekrana eklersen uygulama gibi tek dokunuşla açılır.</p>
   <div class="card"><h3 style="font-size:22px"> iPhone / iPad (Safari)</h3><ol class="rules muted"><li>Bağlantıyı <b style="color:var(--tx)">Safari</b>'de aç.</li><li>Alttaki <b style="color:var(--tx)">Paylaş</b> düğmesine (kare ve yukarı ok) dokun.</li><li><b style="color:var(--tx)">Ana Ekrana Ekle</b>'yi seç, adı “MARUNOTE” bırak, Ekle'ye dokun.</li></ol></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">🤖 Android (Chrome)</h3><ol class="rules muted"><li>Bağlantıyı <b style="color:var(--tx)">Chrome</b>'da aç.</li><li>Sağ üstteki <b style="color:var(--tx)">⋮</b> menüsüne dokun.</li><li><b style="color:var(--tx)">Ana ekrana ekle</b> ya da <b style="color:var(--tx)">Uygulamayı yükle</b>'yi seç.</li></ol></div>
-  <div class="card" style="margin-top:12px"><h3 style="font-size:22px">📴 Çevrimdışı dinleme</h3><p class="muted">Her bölümün altında “⬇️ Çevrimdışı için indir” düğmesi var. İndirdiğin MP3 dosyaları telefonuna kaydedilir; internet olmadan iPhone'da <b style="color:var(--tx)">Dosyalar</b> uygulamasından, Android'de <b style="color:var(--tx)">İndirilenler</b> ya da müzik çalarından dinleyebilirsin. Toplam 18 bölüm, yaklaşık 16 MB. Sesler doğal Türkçe Piper sesleriyle üretilmiştir.</p></div>
+  <div class="card" style="margin-top:12px"><h3 style="font-size:22px">📴 Çevrimdışı dinleme</h3><p class="muted">Her bölümün altında “⬇️ Çevrimdışı için indir” düğmesi var. İndirdiğin MP3 dosyaları telefonuna kaydedilir; internet olmadan iPhone'da <b style="color:var(--tx)">Dosyalar</b> uygulamasından, Android'de <b style="color:var(--tx)">İndirilenler</b> ya da müzik çalarından dinleyebilirsin. Toplam 19 bölüm, yaklaşık 17 MB. Sesler doğal Türkçe Piper sesleriyle üretilmiştir.</p></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">🔊 Podcast sesi</h3><p class="muted">Podcast'ler Claude Buttery ve Claude Glassy sesleriyle çalınır; ses seçimini bölümün “Sesler” panelinden değiştirebilirsin. Ses gelmezse iPhone'da sessiz mod anahtarını kapat. Ekran kilitliyken çalmaya devam etmesi için bölümün altındaki “🎵 Ses dosyası” düğmesini kullan: MP3 arka planda çalar, kilit ekranından duraklatılır ve bitince sıradaki hafta başlar. Cihaz sesiyle okuma ise telefon kilitlenince durur. Her bölümün metnini okuyup “Okudum” ile tamamlayabilirsin.</p></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">Profil</h3><p class="muted" style="margin-bottom:10px">Takma adın: <b style="color:var(--tx)">${esc(prof.nick)}</b></p><button class="btn" data-go="setup">Takma adı değiştir</button></div>`}
 
@@ -1958,7 +2051,7 @@ render();
 function offSyncText(){const o=window._offSync;return o?`📥 Sesler internetsiz kullanım için indiriliyor: ${o.done}/${o.total}`:""}
 if(!window.claude&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
-  (async()=>{try{const c=await caches.open("marunote-audio");const have=new Set((await c.keys()).map(r=>decodeURIComponent(r.url.split("/").pop())));prog.dl={};have.forEach(n=>{if(AUD[n])prog.dl[n]=1});saveProg();render();
+  (async()=>{try{const c=await caches.open("marunote-audio-2");const have=new Set((await c.keys()).map(r=>decodeURIComponent(r.url.split("/").pop())));prog.dl={};have.forEach(n=>{if(AUD[n])prog.dl[n]=1});saveProg();render();
     if(!navigator.onLine)return;const miss=Object.keys(AUD).filter(n=>!have.has(n)).sort((x,y)=>AUD[x][1]-AUD[y][1]);if(!miss.length)return;
     window._offSync={done:0,total:miss.length};for(const n of miss){try{await c.add("files/audio/"+n);prog.dl[n]=1;saveProg()}catch(e){}window._offSync.done++;const el=document.getElementById("offsync");if(el)el.textContent=offSyncText()}
     window._offSync=null;toast("Tüm sesler internetsiz dinlemeye hazır");if(route!=="course"||player.state==="idle")render()}catch(e){}})();
