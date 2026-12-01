@@ -1444,7 +1444,7 @@ function dailyQuestions(date){
 }
 function practiceQuestions(){const pool=[];ORDER.forEach(id=>COURSES[id].pool.forEach(q=>pool.push([q,COURSES[id].n])));GENERAL.forEach(q=>pool.push([q,"Genel Kültür"]));return shuffle(pool).slice(0,Q_COUNT).map(([q,t])=>prepQ(q,t))}
 
-const AUD={"hrk-1.mp3": [262, 1.0], "hrk-2.mp3": [270, 1.0], "hrk-3.mp3": [241, 0.9], "hrk-4.mp3": [224, 0.9], "hrk-5.mp3": [244, 0.9], "hrk-6.mp3": [255, 1.0], "hrk-tum-podcast.mp3": [1540, 5.9], "hrk-tum-sorular.mp3": [1577, 6.0], "sos-1.mp3": [190, 0.7], "sos-2.mp3": [201, 0.8], "sos-3.mp3": [90, 0.3], "sos-4.mp3": [103, 0.4], "sos-5.mp3": [107, 0.4], "sos-6.mp3": [105, 0.4], "sos-tum-podcast.mp3": [835, 3.2], "sos-tum-sorular.mp3": [549, 2.1], "bil-1.mp3": [307, 1.2], "bil-2.mp3": [271, 1.0], "bil-3.mp3": [306, 1.2], "bil-4.mp3": [367, 1.4], "bil-5.mp3": [385, 1.5], "bil-6.mp3": [335, 1.3], "bil-tum-podcast.mp3": [2013, 7.7], "bil-tum-sorular.mp3": [1162, 4.4], "hepsi-tum-podcast.mp3": [4388, 12.6], "hepsi-tum-sorular.mp3": [3289, 9.4]};
+const AUD={"hrk-1.mp3": [264, 1.0], "hrk-2.mp3": [271, 1.0], "hrk-3.mp3": [241, 0.9], "hrk-4.mp3": [226, 0.9], "hrk-5.mp3": [245, 0.9], "hrk-6.mp3": [256, 1.0], "hrk-tum-podcast.mp3": [1545, 5.9], "hrk-tum-sorular.mp3": [1594, 6.1], "sos-1.mp3": [193, 0.7], "sos-2.mp3": [202, 0.8], "sos-3.mp3": [91, 0.3], "sos-4.mp3": [103, 0.4], "sos-5.mp3": [108, 0.4], "sos-6.mp3": [105, 0.4], "sos-tum-podcast.mp3": [841, 3.2], "sos-tum-sorular.mp3": [559, 2.1], "bil-1.mp3": [310, 1.2], "bil-2.mp3": [273, 1.0], "bil-3.mp3": [307, 1.2], "bil-4.mp3": [370, 1.4], "bil-5.mp3": [386, 1.5], "bil-6.mp3": [338, 1.3], "bil-tum-podcast.mp3": [2027, 7.7], "bil-tum-sorular.mp3": [1179, 4.5], "hepsi-tum-podcast.mp3": [4412, 12.6], "hepsi-tum-sorular.mp3": [3332, 9.5]};
 // ===== Durum =====
 let prof=LS.get("prof",null);
 let prog=LS.get("prog",{ep:{},best:{}});
@@ -1554,7 +1554,7 @@ async function dlAudio(k,btn){
   const old=btn.textContent;btn.disabled=true;btn.textContent="Hazırlanıyor…";
   try{
     if(DL){const r=await fetch("files/audio/"+k);if(!r.ok)throw new Error("dosya");const blob=await r.blob();await DL.save({filename:name,data:new Blob([blob],{type:"audio/mpeg"})});prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("İndirildi: telefonunun Dosyalar / İndirilenler klasöründe");render()}
-    else if(window.caches){const c=await caches.open("marnot-audio");await c.add("files/audio/"+k);prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("Kaydedildi: artık internetsiz de çalar");render()}
+    else if(window.caches){const c=await caches.open("marnot-audio-2");await c.add("files/audio/"+k);prog.dl=prog.dl||{};prog.dl[k]=1;saveProg();toast("Kaydedildi: artık internetsiz de çalar");render()}
     else toast("Bu görünümde indirme yok.")}
   catch(e){if(!(e&&e.code==="declined"))toast(e&&e.code==="rate_limited"?"Biraz bekleyip tekrar dene.":"Dosya şu anda indirilemedi.")}
   finally{btn.disabled=false;btn.textContent=old}
@@ -1629,7 +1629,7 @@ function viewAbout(){
     <ul class="rules muted"><li>Uygulama <b style="color:var(--tx)">ücretsizdir</b>; yalnızca dersi alan sınıf arkadaşlarının kişisel çalışması içindir, ticari amaç taşımaz.</li>
     <li>Ders materyallerinin kendisi (sunumlar, kitap sayfaları, PDF'ler) uygulamada yer almaz; içerikler özgün cümlelerle yeniden yazılmıştır. Kısa tanım alıntıları kaynaklarıyla birlikte verilmiştir.</li>
     <li>Kaynak eserlerin tüm hakları yazarlarına ve yayıncılarına aittir. Bir hak sahibi içeriğin değiştirilmesini ya da kaldırılmasını isterse içerik hemen kaldırılır.</li>
-    <li>Podcast'lerdeki “Öğrenci A.” ve “Hoca A.” kurgusal anlatıcılardır; gerçek kişileri temsil etmez. Sesler bilgisayarla üretilmiştir; MP3'lerde açık lisanslı (CC0) Piper Türkçe sesleri “fettah” ve “fahrettin” kullanılmıştır.</li>
+    <li>Podcast'lerdeki “Öğrenci A.” ve “Hoca A.” kurgusal anlatıcılardır; gerçek kişileri temsil etmez. Sesler bilgisayarla üretilmiştir; MP3'lerde açık lisanslı Piper Türkçe sesleri kullanılmıştır: Öğrenci A. için “dfki” (DFKI MARY TTS verisi, CC BY-NC-SA 4.0), Hoca A. için “fahrettin” (CC0).</li>
     <li>Uygulama kişisel veri toplamaz. Takma ad, ilerleme ve test sonuçları yalnızca kendi cihazında saklanır.</li></ul></div>
    <div class="sec"><h3>Kaynaklar</h3></div>
    ${S.map(([h,l])=>`<div class="card" style="margin-bottom:10px"><b>${h}</b><ul class="rules muted small" style="margin-top:4px">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
@@ -1918,7 +1918,7 @@ render();
 function offSyncText(){const o=window._offSync;return o?`📥 Sesler internetsiz kullanım için indiriliyor: ${o.done}/${o.total}`:""}
 if(!window.claude&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
-  (async()=>{try{const c=await caches.open("marnot-audio");const have=new Set((await c.keys()).map(r=>decodeURIComponent(r.url.split("/").pop())));prog.dl={};have.forEach(n=>{if(AUD[n])prog.dl[n]=1});saveProg();render();
+  (async()=>{try{const c=await caches.open("marnot-audio-2");const have=new Set((await c.keys()).map(r=>decodeURIComponent(r.url.split("/").pop())));prog.dl={};have.forEach(n=>{if(AUD[n])prog.dl[n]=1});saveProg();render();
     if(!navigator.onLine)return;const miss=Object.keys(AUD).filter(n=>!have.has(n)).sort((x,y)=>AUD[x][1]-AUD[y][1]);if(!miss.length)return;
     window._offSync={done:0,total:miss.length};for(const n of miss){try{await c.add("files/audio/"+n);prog.dl[n]=1;saveProg()}catch(e){}window._offSync.done++;const el=document.getElementById("offsync");if(el)el.textContent=offSyncText()}
     window._offSync=null;toast("Tüm sesler internetsiz dinlemeye hazır");if(route!=="course"||player.state==="idle")render()}catch(e){}})();
