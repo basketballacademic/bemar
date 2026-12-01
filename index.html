@@ -12,8 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
 /* VOICE: BESYO YES ailesinin kardeşi — sahadan, enerjik, öğrenci dostu
    IDEA: ders cebi; antrenman kartı gibi haftalık podcast + soru
@@ -1646,7 +1645,7 @@ function go(r,arg){
   render();window.scrollTo(0,0);
 }
 function logoSvg(){return`<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F80BE"/><stop offset="1" stop-color="#173B5E"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#lg)"/><path d="M5 27V9.5L10.5 19.5L16 9.5V27M21 27V9.5L31 27V9.5" fill="none" stroke="#D4E5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-function header(){return`<div class="top"><div class="logo" data-go="home">${logoSvg()}<b><span>M</span>ARNOT</b></div>${prof?`<div class="srch"><span class="sic">🔍</span><input id="q" type="search" autocomplete="off" placeholder="Ara…" aria-label="Uygulamada ara"><div id="qres"></div></div>`:""}</div>`}
+function header(){return`<div class="top"><div class="logo" data-go="home">${logoSvg()}<b><span>M</span>ARNOT</b></div>${prof?`<div class="srch"><span class="sic">🔍</span><input id="q" type="search" autocomplete="off" placeholder="Ara…" aria-label="Uygulamada ara"><div id="qres"></div></div>`:""}</div>${window._offSync?`<div id="offsync" class="small muted" style="margin:8px 2px 0">${offSyncText()}</div>`:""}`}
 
 // ===== Arama =====
 const qNorm=t=>String(t||"").toLocaleLowerCase("tr").replace(/[ıî]/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c");
@@ -1916,9 +1915,13 @@ document.addEventListener("click",e=>{
 (function(){const h=(location.hash||"").slice(1);if(h.startsWith("ders-")&&COURSES[h.slice(5)]){route="course";routeArg=h.slice(5)}else if(ROUTES.includes(h)&&h!=="setup")route=h})();
 render();
 // ===== Çevrimdışı kopya (GitHub Pages vb.) =====
+function offSyncText(){const o=window._offSync;return o?`📥 Sesler internetsiz kullanım için indiriliyor: ${o.done}/${o.total}`:""}
 if(!window.claude&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
-  (async()=>{try{const c=await caches.open("marnot-audio");const ks=await c.keys();prog.dl=prog.dl||{};ks.forEach(r=>{const n=decodeURIComponent(r.url.split("/").pop());if(AUD[n])prog.dl[n]=1});saveProg();render()}catch(e){}})();
+  (async()=>{try{const c=await caches.open("marnot-audio");const have=new Set((await c.keys()).map(r=>decodeURIComponent(r.url.split("/").pop())));prog.dl={};have.forEach(n=>{if(AUD[n])prog.dl[n]=1});saveProg();render();
+    if(!navigator.onLine)return;const miss=Object.keys(AUD).filter(n=>!have.has(n)).sort((x,y)=>AUD[x][1]-AUD[y][1]);if(!miss.length)return;
+    window._offSync={done:0,total:miss.length};for(const n of miss){try{await c.add("files/audio/"+n);prog.dl[n]=1;saveProg()}catch(e){}window._offSync.done++;const el=document.getElementById("offsync");if(el)el.textContent=offSyncText()}
+    window._offSync=null;toast("Tüm sesler internetsiz dinlemeye hazır");if(route!=="course"||player.state==="idle")render()}catch(e){}})();
 }
 </script>
 </body>
