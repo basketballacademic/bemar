@@ -1576,7 +1576,7 @@ GA.addEventListener("timeupdate",()=>{if(!MP.k)return;const t=document.getElemen
   try{if(GA.duration)navigator.mediaSession.setPositionState({duration:GA.duration,playbackRate:GA.playbackRate,position:Math.min(GA.currentTime,GA.duration)})}catch(e){}});
 GA.addEventListener("play",()=>{try{navigator.mediaSession.playbackState="playing"}catch(e){}renderMbar()});
 GA.addEventListener("pause",()=>{try{navigator.mediaSession.playbackState="paused"}catch(e){}if(MP.k)LS.set("pos_"+MP.k,GA.currentTime);renderMbar()});
-GA.addEventListener("ended",()=>{if(!MP.k)return;LS.set("pos_"+MP.k,0);const n=mNext(MP.k,1);if(n){LS.set("pos_"+n,0);mPlay(n)}else renderMbar()});
+GA.addEventListener("ended",()=>{if(!MP.k)return;LS.set("pos_"+MP.k,0);{const m=/^(\w+)-(\d+)\.mp3$/.exec(MP.k);if(m&&m[1]!=="hepsi"){prog.ep[m[1]+":"+(+m[2]-1)]=1;saveProg()}}const n=mNext(MP.k,1);if(n){LS.set("pos_"+n,0);mPlay(n)}else renderMbar()});
 document.addEventListener("input",e=>{if(e.target.id==="mrange"){e.target._drag=true;try{GA.currentTime=+e.target.value}catch(x){}}});
 document.addEventListener("change",e=>{if(e.target.id==="mrange")e.target._drag=false});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mb]");if(!t)return;const a=t.dataset.mb;
@@ -1735,18 +1735,19 @@ function updateQP(){const b=$("#qpbox");if(!b)return;
    <div class="bar"><i style="width:${(QP.i+1)/QP.items.length*100}%"></i></div>`}
 function audRow(k,label){const a=AUD[k];if(!a)return"";const [s,mb]=a;
   return`<div class="row" style="margin-top:8px"><button class="chip ${MP.k===k?"on":""}" data-aud="${k}">${MP.k===k&&!GA.paused?"⏸ Duraklat":"🎵 MP3 çal"} · ${Math.round(s/60)} dk</button><button class="chip" data-dl="${k}">${(prog.dl||{})[k]?"✓ Cihazda · tekrar indir":"⬇️ Çevrimdışı için indir"} · ${mb} MB</button></div>`}
+function dlRow(k){const a=AUD[k];if(!a)return"";const [sec,mb]=a;return`<div class="row" style="margin-top:8px"><span class="small muted">${Math.round(sec/60)} dk</span><button class="chip" data-dl="${k}">${(prog.dl||{})[k]?"✓ Cihazda · tekrar indir":"⬇️ Çevrimdışı için indir"} · ${mb} MB</button></div>`}
 function viewListen(){
   const sc=routeArg&&(routeArg==="hepsi"||COURSES[routeArg])?routeArg:(LS.get("lsel","hepsi"));
   const ids=sc==="hepsi"?ORDER:[sc];const nq=ids.reduce((a,id)=>a+COURSES[id].pool.length,0),ne=ids.reduce((a,id)=>a+COURSES[id].ep.length,0);
   const resume=k=>{const v=LS.get("qp_"+k+sc,0);return v>0?` <span class="small" style="opacity:.8">(kaldığın yerden)</span>`:""};
-  return`${header()}<h2 style="font-size:30px">Toplu dinleme</h2><p class="muted small" style="margin:4px 0 10px">Bütün podcast bölümlerini art arda ya da bütün soruları yalnızca doğru cevaplarıyla dinle. <b>Ekran kilitliyken</b> çalmaya devam etmesi için “🎵 MP3 çal”ı kullan; kilit ekranından duraklatıp ileri-geri sarabilirsin. MP3'leri indirirsen internetsiz de dinlersin.</p>
+  return`${header()}<h2 style="font-size:30px">Toplu dinleme</h2><p class="muted small" style="margin:4px 0 10px">Bütün podcast bölümlerini art arda ya da bütün soruları yalnızca doğru cevaplarıyla dinle. “▶ Dinle” ekran kilitliyken de çalmaya devam eder; kilit ekranından duraklatıp ileri-geri sarabilirsin. MP3'leri indirirsen internetsiz de dinlersin.</p>
    <div class="row" style="gap:6px;margin-bottom:12px"><button class="chip ${sc==="hepsi"?"on":""}" data-lsel="hepsi">Tüm dersler</button>${ORDER.map(id=>`<button class="chip ${sc===id?"on":""}" data-lsel="${id}">${COURSES[id].e} ${esc(COURSES[id].n)}</button>`).join("")}</div>
    <div id="qpbox" hidden></div><div style="height:10px"></div>
    <div class="card"><div class="wk">🎧 Tüm podcastler</div><b style="font-size:18px">${ne} bölüm art arda</b><div class="small muted">Her bölümden önce ders, hafta ve konu söylenir.</div>
-    <div class="row" style="margin-top:10px"><button class="btn pri" data-qplay="pod|${sc}">▶ ${TTS?"Claude sesiyle":"Sesli"} dinle${resume("pod")}</button></div>${audRow(sc+"-tum-podcast.mp3")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-aud="${sc}-tum-podcast.mp3">${MP.k===sc+"-tum-podcast.mp3"&&!GA.paused?"⏸ Duraklat":"▶ Dinle"}</button><button class="chip" data-qplay="pod|${sc}">🗣️ Metinden sesli oku${resume("pod")}</button></div><div class="small muted" style="margin-top:6px">▶ Dinle ekran kilitliyken de çalar; “Metinden sesli oku” telefon kilitlenince durur.</div>${dlRow(sc+"-tum-podcast.mp3")}</div>
    <div class="card" style="margin-top:12px"><div class="wk">❓ Tüm sorular</div><b style="font-size:18px">${nq} soru · yalnızca doğru cevap</b><div class="small muted">Öğrenci A. soruyu okur, Hoca A. doğru cevabı söyler; şıklar ve açıklamalar okunmaz.</div>
-    <div class="row" style="margin-top:10px"><button class="btn pri" data-qplay="q|${sc}">▶ ${TTS?"Claude sesiyle":"Sesli"} dinle${resume("q")}</button></div>${audRow(sc+"-tum-sorular.mp3")}</div>
-   <div class="card" style="margin-top:12px"><b>📴 Çevrimdışı</b><p class="muted small" style="margin-top:4px">“⬇️ Çevrimdışı için indir” MP3'ü telefonuna kaydeder; iPhone'da Dosyalar, Android'de İndirilenler ya da müzik çalarından internetsiz dinlenir. “Claude sesiyle dinle” Claude Buttery ve Claude Glassy seslerini kullanır ve kaldığın yeri hatırlar.</p></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-aud="${sc}-tum-sorular.mp3">${MP.k===sc+"-tum-sorular.mp3"&&!GA.paused?"⏸ Duraklat":"▶ Dinle"}</button><button class="chip" data-qplay="q|${sc}">🗣️ Metinden sesli oku${resume("q")}</button></div>${dlRow(sc+"-tum-sorular.mp3")}</div>
+   <div class="card" style="margin-top:12px"><b>📴 Çevrimdışı</b><p class="muted small" style="margin-top:4px">“▶ Dinle” ses dosyasını çalar: ekran kilitliyken de devam eder, kilit ekranından duraklatılır ve kaldığın yeri hatırlar. “⬇️ Çevrimdışı için indir” dosyayı internetsiz kullanım için kaydeder.</p></div>`;
 }
 function viewAbout(){
   const S=[
@@ -1836,7 +1837,7 @@ function viewCourse(){
      ${window._vopen?`<div class="card" id="vpanel" style="margin-bottom:10px">${voicePanelHtml()}</div>`:""}
      <div id="player" class="card player" hidden></div><div style="height:10px"></div>
      ${c.ep.map((e,i)=>`<div class="card" style="margin-bottom:10px">
-       <button class="ep ${prog.ep[id+":"+i]?"done":""}" data-ep="${i}"><span class="pl">${player.state!=="idle"&&player.cid===id&&player.ei===i?"🔊":prog.ep[id+":"+i]?"✓":"▶"}</span>
+       <button class="ep ${prog.ep[id+":"+i]?"done":""}" data-ep="${i}"><span class="pl">${(MP.k===`${id}-${i+1}.mp3`&&!GA.paused)||(player.state!=="idle"&&player.cid===id&&player.ei===i)?"🔊":prog.ep[id+":"+i]?"✓":"▶"}</span>
        <div style="flex:1"><div class="wk">${i+1}. Hafta</div><b>${esc(e.t)}</b><div class="small muted">👨 Öğrenci A. & 👩 Hoca A. · ${e.l.length} konuşma</div></div></button>
        <div class="row"><button class="chip" data-open="${i}">${open===i?"Metni gizle ▲":"Metni oku ▼"}</button><button class="chip" data-wq="${i}">❓ Haftanın soruları (${e.q.length})</button>${prog.ep[id+":"+i]?"":`<button class="chip" data-mark="${i}">✓ Okudum</button>`}</div>
        ${AUD[id+"-"+(i+1)+".mp3"]?(()=>{const k=id+"-"+(i+1)+".mp3",[s,mb]=AUD[k];return`<div class="row" style="margin-top:8px"><button class="chip ${MP.k===k?"on":""}" data-aud="${k}">${MP.k===k&&!GA.paused?"⏸ Duraklat":"🎵 Ses dosyası"} · ${Math.round(s/60)} dk</button><button class="chip" data-dl="${k}">${(prog.dl||{})[k]?"✓ Cihazda · tekrar indir":"⬇️ Çevrimdışı için indir"} · ${mb} MB</button></div>`})():""}
@@ -1976,7 +1977,7 @@ function viewHelp(){return`${header()}<h2 style="font-size:30px">Telefona uygula
   <div class="card"><h3 style="font-size:22px"> iPhone / iPad (Safari)</h3><ol class="rules muted"><li>Bağlantıyı <b style="color:var(--tx)">Safari</b>'de aç.</li><li>Alttaki <b style="color:var(--tx)">Paylaş</b> düğmesine (kare ve yukarı ok) dokun.</li><li><b style="color:var(--tx)">Ana Ekrana Ekle</b>'yi seç, adı “MARUNOTE” bırak, Ekle'ye dokun.</li></ol></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">🤖 Android (Chrome)</h3><ol class="rules muted"><li>Bağlantıyı <b style="color:var(--tx)">Chrome</b>'da aç.</li><li>Sağ üstteki <b style="color:var(--tx)">⋮</b> menüsüne dokun.</li><li><b style="color:var(--tx)">Ana ekrana ekle</b> ya da <b style="color:var(--tx)">Uygulamayı yükle</b>'yi seç.</li></ol></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">📴 Çevrimdışı dinleme</h3><p class="muted">Her bölümün altında “⬇️ Çevrimdışı için indir” düğmesi var. İndirdiğin MP3 dosyaları telefonuna kaydedilir; internet olmadan iPhone'da <b style="color:var(--tx)">Dosyalar</b> uygulamasından, Android'de <b style="color:var(--tx)">İndirilenler</b> ya da müzik çalarından dinleyebilirsin. Toplam 19 bölüm, yaklaşık 17 MB. Sesler doğal Türkçe Piper sesleriyle üretilmiştir.</p></div>
-  <div class="card" style="margin-top:12px"><h3 style="font-size:22px">🔊 Podcast sesi</h3><p class="muted">Podcast'ler Claude Buttery ve Claude Glassy sesleriyle çalınır; ses seçimini bölümün “Sesler” panelinden değiştirebilirsin. Ses gelmezse iPhone'da sessiz mod anahtarını kapat. Ekran kilitliyken çalmaya devam etmesi için bölümün altındaki “🎵 Ses dosyası” düğmesini kullan: MP3 arka planda çalar, kilit ekranından duraklatılır ve bitince sıradaki hafta başlar. Cihaz sesiyle okuma ise telefon kilitlenince durur. Her bölümün metnini okuyup “Okudum” ile tamamlayabilirsin.</p></div>
+  <div class="card" style="margin-top:12px"><h3 style="font-size:22px">🔊 Podcast sesi</h3><p class="muted">Podcast'ler Claude Buttery ve Claude Glassy sesleriyle çalınır; ses seçimini bölümün “Sesler” panelinden değiştirebilirsin. Ses gelmezse iPhone'da sessiz mod anahtarını kapat. Haftanın ▶ düğmesi bölümün ses dosyasını çalar: ekran kilitliyken de devam eder, kilit ekranından duraklatılır ve bitince sıradaki hafta başlar. Metindeki bir satıra dokunursan metin cihaz sesiyle okunur; bu okuma telefon kilitlenince durur. Her bölümün metnini okuyup “Okudum” ile tamamlayabilirsin.</p></div>
   <div class="card" style="margin-top:12px"><h3 style="font-size:22px">Profil</h3><p class="muted" style="margin-bottom:10px">Takma adın: <b style="color:var(--tx)">${esc(prof.nick)}</b></p><button class="btn" data-go="setup">Takma adı değiştir</button></div>`}
 
 // ===== Render =====
@@ -1998,7 +1999,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-golisten],[data-qplay],[data-lsel],[data-qrate],[data-aud],[data-dl],[data-go],[data-act],[data-course],[data-tab],[data-ep],[data-open],[data-wq],[data-mark],[data-line],[data-rate],[data-tans],[data-qans],[data-bdate],[data-vtest],[data-dsel],[data-pskill],[data-pmod],[data-cf],[data-cont],[data-qhit]");
   if(!t)return;const d=t.dataset;
   if(d.qhit){const [k,id,i]=d.qhit.split("|");$("#q").value="";if(k==="ep"){courseTab="pod";window._openEp=+i;go("course",id);setTimeout(()=>document.querySelectorAll(".ep")[+i]?.scrollIntoView({block:"start"}),50)}else{CS.f="all";CS.i=+i;CS.flip=true;go("cards")}return}
-  if(d.golisten){const [s,k]=d.golisten.split("|");LS.set("lsel",s);go("listen",s);return playQueue(k,s)}
+  if(d.golisten){const [s,k]=d.golisten.split("|");LS.set("lsel",s);const f=`${s}-tum-${k==="pod"?"podcast":"sorular"}.mp3`;go("listen",s);if(AUD[f]){mPlay(f);return render()}return playQueue(k,s)}
   if(d.qplay){const [k,s]=d.qplay.split("|");window._aud=null;render();return playQueue(k,s)}
   if(d.lsel){LS.set("lsel",d.lsel);window._aud=null;routeArg=d.lsel;return render()}
   if(d.qrate){setRate(+d.qrate);return updateQP()}
@@ -2008,7 +2009,7 @@ document.addEventListener("click",e=>{
   if(d.course){courseTab="pod";window._openEp=-1;window._lastDone=null;return go("course",d.course)}
   if(d.cont){const [id,i]=d.cont.split("|");courseTab="pod";window._openEp=+i;go("course",id);setTimeout(()=>document.querySelectorAll(".ep")[+i]?.scrollIntoView({block:"start"}),50);return}
   if(d.tab){courseTab=d.tab;if(d.tab==="test"&&test&&test.i>=test.qs.length)test=null;stopEp();return render()}
-  if(d.ep!=null&&!d.act){return playEp(routeArg,+d.ep)}
+  if(d.ep!=null&&!d.act){const f=`${routeArg}-${+d.ep+1}.mp3`;if(AUD[f]){if(MP.k===f&&!GA.paused)GA.pause();else mPlay(f);return render()}return playEp(routeArg,+d.ep)}
   if(d.open!=null){window._openEp=window._openEp===+d.open?-1:+d.open;return render()}
   if(d.mark!=null){prog.ep[routeArg+":"+d.mark]=1;saveProg();toast("Bölüm tamamlandı ✓");return render()}
   if(d.line!=null){return playEp(routeArg,+d.lep,+d.line)}
